@@ -1,0 +1,223 @@
+$primary-color: #5b35c5;
+$dark-color: #07151b;
+$background-color: #e8eeee;
+$text-color: #202832;
+$white-color: #ffffff;
+
+$green-color: #008f80;
+$orange-color: #e49b27;
+$red-color: #d93645;
+
+$border-radius: 12px;
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin button-style {
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+@mixin card-style {
+    background-color: $background-color;
+    border-top: 3px solid $primary-color;
+    border-radius: $border-radius;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: $background-color;
+    color: $text-color;
+}
+
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    background-color: $background-color;
+    padding: 25px 0;
+
+    .navbar {
+        @include flex-center;
+
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo {
+        color: $primary-color;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+
+        li {
+            a {
+                color: $text-color;
+                text-decoration: none;
+                font-size: 14px;
+                transition: 0.3s;
+
+                &:hover {
+                    color: $primary-color;
+                }
+            }
+        }
+    }
+}
+.hero {
+    background-color: $dark-color;
+    min-height: 230px;
+
+    @include flex-center;
+
+    text-align: center;
+    padding: 40px 20px;
+
+    .hero-content {
+        color: $white-color;
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: #c5cdd0;
+        }
+    }
+
+    .hero-buttons {
+        @include flex-center;
+
+        gap: 15px;
+    }
+}
+.button {
+    @include button-style;
+
+    &.button-primary {
+        background-color: $primary-color;
+        color: $white-color;
+
+        &:hover {
+            background-color: darken($primary-color, 10%);
+        }
+    }
+
+    &.button-secondary {
+        background-color: $white-color;
+        color: $dark-color;
+
+        &:hover {
+            background-color: #dce3e5;
+        }
+    }
+}
+.tours {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    padding-top: 35px;
+    padding-bottom: 35px;
+
+    .tour-card {
+        @include card-style;
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            color: #586269;
+        }
+
+        .price {
+            display: block;
+            color: $primary-color;
+ font-size: 20px;
+ font-weight: bold;
+        }
+    }
+}
+
+.information {
+    @include flex-center;
+
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 25px 20px 40px;
+
+    .information-item {
+        width: 100%;
+        max-width: 450px;
+
+        padding: 12px 15px;
+        background-color: #dce5e5;
+
+        border-left: 5px solid;
+
+        p {
+            font-size: 13px;
+        }
+    }
+
+    .information-green {
+        border-color: $green-color;
+    }
+
+    .information-orange {
+        border-color: $orange-color;
+    }
+
+    .information-red {
+        border-color: $red-color;
+    }
+}
+.footer {
+    background-color: $dark-color;
+    color: $white-color;
+
+    text-align: center;
+    padding: 25px 15px;
+
+    p {
+        font-size: 13px;
+    }
+}
